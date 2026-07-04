@@ -1,6 +1,6 @@
 # 4WStreamLive — Sistema de Streaming 24/7 Multi-Canal
 
-Transmisión continua automatizada para YouTube con dos canales: **@4Wedia** (primario, música 24/7) y **@4WStream** (secundario, noticias/tech/lifestyle/finanzas).
+Transmisión continua automatizada para YouTube con dos canales: **@4WSTREAM** ( música 24/7) y **@4WStreamLive** ( noticias/tech/lifestyle/finanzas).
 
 Diseñado para correr en hardware mínimo (Intel Celeron N2805, 1.8GB RAM, Intel HD Graphics BayTrail). Usa CPU encoding `libx264 ultrafast` — la GPU BayTrail no da ventaja en encoding pero sí en decode local.
 
@@ -9,7 +9,7 @@ Diseñado para correr en hardware mínimo (Intel Celeron N2805, 1.8GB RAM, Intel
 ## Requisitos del Sistema
 
 ### Hardware mínimo
-- CPU: cualquier x86_64 (probado en Intel Celeron N2805)
+- CPU: cualquier procesdor
 - RAM: 1.5GB+ (2GB recomendado para ambos canales simultáneos)
 - Disco: 20GB+ (depende de la biblioteca de videos)
 - Red: subida ≥ 2 Mbps por canal (depende de resolución/bitrate)
@@ -67,7 +67,7 @@ Crear `config/channels.json`:
 ```json
 {
   "4wedia": {
-    "name": "4Wedia",
+    "name": "4Wstream",
     "description": "Música 24/7",
     "youtube_channel_id": "<tu_channel_id>",
     "pipe": "/tmp/4w_stream_pipe_4wedia",
@@ -86,7 +86,7 @@ Crear `config/channels.json`:
     "env_file": "config/.env.4wedia"
   },
   "4wstream": {
-    "name": "4WStream",
+    "name": "4WStreamlive",
     "description": "Contenido variado 24/7",
     "youtube_channel_id": "<tu_channel_id>",
     "pipe": "/tmp/4w_stream_pipe_4wstream",
@@ -109,7 +109,7 @@ Crear `config/channels.json`:
 
 ### 4. Archivos .env por canal
 
-Crear `config/.env.4wedia`:
+Crear `config/.env.4wstream`:
 
 ```bash
 YOUTUBE_STREAM_KEY=<stream_key_de_youtube>    # Se renueva por broadcast
@@ -125,7 +125,7 @@ AUDIO_BITRATE=128k
 SKIP_GAP_SECONDS=3
 ```
 
-Crear `config/.env.4wstream` con los mismos campos pero valores del canal secundario.
+Crear `config/.env.4wstreamlive` con los mismos campos pero valores del canal secundario.
 
 ### 5. Autenticación OAuth YouTube
 
@@ -179,7 +179,7 @@ Misma estructura para `channels/4wstream/schedule.json` pero con type `video` y 
 ### 7. Poblar biblioteca de contenido
 
 ```
-music/                          # Contenido de @4Wedia (solo audio)
+music/                          # Contenido de @4Wstream (solo audio)
 ├── ambient/
 │   ├── track1.mp3
 │   └── track2.flac
